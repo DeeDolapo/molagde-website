@@ -1,0 +1,213 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Molgade Constructions</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+<!-- PRELOADER -->
+<div id="preloader"><div></div></div>
+
+<nav class="navbar">
+  <h2>Molgade Constructions</h2>
+  <div class="menu-btn" onclick="toggleMenu()">☰</div>
+  <div class="menu" id="menu">
+    <a href="#home" class="nav-link">Home</a>
+    <a href="#services" class="nav-link">Services</a>
+    <a href="#projects" class="nav-link">Projects</a>
+    <a href="#pricing" class="nav-link">Pricing</a>
+    <a href="#gallery" class="nav-link">Gallery</a>
+    <a href="#testimonials" class="nav-link">Testimonials</a>
+    <a href="#contact" class="nav-link">Contact</a>
+    <button id="modeToggle">Dark Mode</button>
+  </div>
+</nav>
+
+<!-- HERO SLIDER -->
+<header id="home">
+  <div class="slide active" style="background-image: url('construction.jpg');">
+    <h1>Building Dreams</h1>
+    <p>Quality Homes & Commercial Projects</p>
+  </div>
+  <div class="slide" style="background-image: url('construction2.jpg');">
+    <h1>Expert Renovations</h1>
+    <p>Modern Upgrades for Your Space</p>
+  </div>
+  <div class="slide" style="background-image: url('construction3.jpg');">
+    <h1>Trust & Excellence</h1>
+    <p>Your Vision, Our Expertise</p>
+  </div>
+
+  <!-- Slider navigation arrows -->
+  <button class="prev" onclick="prevSlide()">&#10094;</button>
+  <button class="next" onclick="nextSlide()">&#10095;</button>
+  <!-- Slider dots -->
+  <div class="dots" id="dotsContainer"></div>
+</header>
+
+<section id="services">
+  <h2>Our Services</h2>
+  <div class="services">
+    <div class="card"><h3>Residential</h3><p>Quality homes</p></div>
+    <div class="card"><h3>Commercial</h3><p>Large-scale projects</p></div>
+    <div class="card"><h3>Renovation</h3><p>Modern upgrades</p></div>
+  </div>
+</section>
+
+<section id="pricing">
+  <h2>Pricing</h2>
+  <div class="pricing">
+    <div class="card"><h3>Basic</h3><p class="price">$5k+</p></div>
+    <div class="card"><h3>Standard</h3><p class="price">$20k+</p></div>
+    <div class="card"><h3>Premium</h3><p class="price">$100k+</p></div>
+  </div>
+</section>
+
+<section id="gallery">
+  <h2>Gallery</h2>
+  <div class="gallery">
+    <div class="card"><img src="project1.jpg" alt="Project 1"></div>
+    <div class="card"><img src="project2.jpg" alt="Project 2"></div>
+    <div class="card"><img src="project3.jpg" alt="Project 3"></div>
+    <div class="card"><img src="project4.jpg" alt="Project 4"></div>
+  </div>
+</section>
+
+<section id="testimonials">
+  <h2>Testimonials</h2>
+  <div class="testimonials">
+    <div class="testimonial-card">
+      <p>"Molgade Construction transformed our home beautifully!"</p>
+      <h4>- Ada N.</h4>
+    </div>
+    <div class="testimonial-card">
+      <p>"Professional and timely. Highly recommend."</p>
+      <h4>- Chike O.</h4>
+    </div>
+    <div class="testimonial-card">
+      <p>"Our office renovation exceeded expectations!"</p>
+      <h4>- Funmi L.</h4>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <h2>Contact Us</h2>
+  <form class="contact-form">
+    <input type="text" name="name" placeholder="Your Name" required>
+    <input type="email" name="email" placeholder="Your Email" required>
+    <textarea name="message" rows="6" placeholder="Your Message" required></textarea>
+    <button type="submit">Send Message</button>
+  </form>
+</section>
+
+<footer>
+  <h3>Molgade Constructions</h3>
+  <p>Building Homes & Lasting Memories</p>
+  <p>Email: contact@molgade.com | Phone: +234 800 123 4567</p>
+  <div class="footer-social">
+    <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+    <a href="#"><i class="fa-brands fa-twitter"></i></a>
+    <a href="#"><i class="fa-brands fa-instagram"></i></a>
+    <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+  </div>
+</footer>
+
+<button id="backToTop" title="Back to Top">↑</button>
+
+<script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+
+<script>
+// MENU TOGGLE
+function toggleMenu() {
+  const menu = document.getElementById("menu");
+  if (menu.style.display === "flex") {
+    menu.style.display = "none";
+  } else {
+    menu.style.display = "flex";
+    menu.style.flexDirection = "column";
+  }
+}
+
+// PRELOADER
+window.addEventListener("load", function() {
+  document.getElementById("preloader").style.display = "none";
+});
+
+// HERO SLIDER
+let slides = document.querySelectorAll(".slide");
+let currentSlide = 0;
+const dotsContainer = document.getElementById("dotsContainer");
+
+// create dots
+slides.forEach((_, i) => {
+  const dot = document.createElement("span");
+  dot.classList.add("dot");
+  dot.addEventListener("click", () => goToSlide(i));
+  dotsContainer.appendChild(dot);
+});
+const dots = document.querySelectorAll(".dot");
+dots[currentSlide].classList.add("active");
+
+function showSlide(index){
+  slides.forEach(slide => slide.classList.remove("active"));
+  dots.forEach(dot => dot.classList.remove("active"));
+  slides[index].classList.add("active");
+  dots[index].classList.add("active");
+  currentSlide = index;
+}
+
+function nextSlide(){ showSlide((currentSlide + 1) % slides.length); }
+function prevSlide(){ showSlide((currentSlide - 1 + slides.length) % slides.length); }
+function goToSlide(index){ showSlide(index); }
+setInterval(nextSlide, 5000);
+
+// SCROLL ANIMATIONS
+const sections = document.querySelectorAll("header, section");
+const observer = new IntersectionObserver((entries, obs) => {
+  entries.forEach(entry => {
+    if(entry.isIntersecting){
+      entry.target.classList.add("show");
+      obs.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.1 });
+sections.forEach(section => observer.observe(section));
+
+// SCROLLSPY
+const navLinks = document.querySelectorAll(".nav-link");
+window.addEventListener("scroll", () => {
+  let fromTop = window.scrollY + 80;
+  navLinks.forEach(link => {
+    const section = document.querySelector(link.hash);
+    if(section.offsetTop <= fromTop && section.offsetTop + section.offsetHeight > fromTop){
+      link.classList.add("active");
+    } else { link.classList.remove("active"); }
+  });
+});
+
+// LIGHT/DARK MODE TOGGLE
+const modeBtn = document.getElementById("modeToggle");
+modeBtn.addEventListener("click", () => {
+  document.body.classList.toggle("dark");
+  modeBtn.textContent = document.body.classList.contains("dark") ? "Light Mode" : "Dark Mode";
+});
+
+// BACK TO TOP BUTTON
+const backBtn = document.getElementById("backToTop");
+window.onscroll = function() {
+  if(document.body.scrollTop > 300 || document.documentElement.scrollTop > 300){
+    backBtn.style.display = "block";
+  } else { backBtn.style.display = "none"; }
+};
+backBtn.addEventListener("click", () => {
+  window.scrollTo({ top: 0, behavior: "smooth" });
+});
+</script>
+
+</body>
+</html>
